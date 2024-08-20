@@ -20,7 +20,7 @@ Build the Docker image.
 $ docker build -t plasticscm-cli .
 ```
 
-Add `cm` as an `alias`.
+Add `cm` as an `alias` by placing this in your .bashrc file to make it persistent.
 ```
 alias cm="docker run -it --rm -v ~/.plastic4:/root/.plastic4 -v .:/workspace plasticscm-cli"
 ```
