@@ -3,6 +3,8 @@
 ## Table of Contents
 - [Description](#description)
 - [Install](#install)
+- [Supporting Encrypted Repositories](#supporting-encrypted-repositories)
+- [Maintainers](#maintainers)
 
 ## Description
 This project enables the use of the Plastic SCM cm tool via Docker, with the goal of supporting Linux distributions that are not officially supported.
