@@ -8,6 +8,8 @@ RUN wget https://www.plasticscm.com/plasticrepo/stable/ubuntu/Release.key -O - |
 RUN apt-get update
 RUN apt-get install -y plasticscm-client-core
 
+COPY exec-cm.sh /exec-cm.sh
+
 WORKDIR /workspace
 
-ENTRYPOINT ["cm"]
+ENTRYPOINT ["/usr/bin/sh", "/exec-cm.sh"]
