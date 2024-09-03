@@ -20,9 +20,9 @@ Build the Docker image.
 $ docker build -t plasticscm-cli .
 ```
 
-Add `cm` as an `alias` by placing this in your `.bashrc` file to make it persistent.
-```
-alias cm="docker run -it --rm -v ~/.plastic4:/root/.plastic4 -v .:/workspace plasticscm-cli"
+Add `cm` as an `alias` by placing this in your `~/.bashrc` file to make it persistent.
+```sh
+alias cm="docker run -it --rm -e HOST_USER_ID=$(id -u) -e HOST_GROUP_ID=$(id -g) -v ~/.plastic4:/root/.plastic4 -v .:/workspace plasticscm-cli"
 ```
 
 You should now be able to run `cm` commands in the terminal.

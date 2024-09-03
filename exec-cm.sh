@@ -11,5 +11,9 @@ if [ $? -eq 0 ]; then
 		echo "err: HOST_USER_ID or HOST_GROUP_ID is not set"
 		exit 1
 	fi
+	if [ "$HOST_USER_ID" -eq 0 ] || [ "$HOST_GROUP_ID" -eq 0 ]; then
+		echo "err: cannot be executed with root privileges"
+		exit 1
+	fi
 	chown -R "$HOST_USER_ID":"$HOST_GROUP_ID" /workspace
 fi
