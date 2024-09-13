@@ -8,6 +8,7 @@ RUN wget https://www.plasticscm.com/plasticrepo/stable/ubuntu/Release.key -O - |
 RUN apt-get update
 RUN apt-get install -y plasticscm-client-core colordiff vim
 
+COPY vimrc /root/.vimrc
 COPY exec-cm.sh /exec-cm.sh
 
 WORKDIR /workspace
