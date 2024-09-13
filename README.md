@@ -54,7 +54,7 @@ Look for this in the `DiffTools` section...
 <string>vimdiff "@sourcefile" "@destinationfile"</string>
 ```
 
-You can now use the `cm diff` command to view the changes.
+You can now use the `cm diff` command to view changes.
 
 ## License
 This project is licensed under the terms of the [GNU General Public License v2.0](https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html).
