@@ -9,7 +9,7 @@
 - [Maintainers](#maintainers)
 
 ## Description
-This project enables the use of the Plastic SCM cm tools (`cm` and `plasticgui`) via Docker, with the goal of supporting Linux distributions that are not officially supported.
+This project enables the use of the Plastic SCM tools (`cm` and `plasticgui`) via Docker, with the goal of supporting Linux distributions that are not officially supported.
 
 ## Install
 Clone this repository.
