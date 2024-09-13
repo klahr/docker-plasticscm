@@ -18,8 +18,6 @@ CONTAINER_UID=$(id -u ubuntu)
 CONTAINER_GID=$(id -g ubuntu)
 
 if [ "$CONTAINER_UID" != "$HOST_USER_ID" ] || [ "$CONTAINER_GID" != "$HOST_GROUP_ID" ]; then
-    echo "Updating 'ubuntu' user UID and GID to match the host's UID ($HOST_USER_ID) and GID ($HOST_GROUP_ID)..."
-
     usermod -u "$HOST_USER_ID" ubuntu
     groupmod -g "$HOST_GROUP_ID" ubuntu
 fi

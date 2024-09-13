@@ -9,8 +9,8 @@ RUN apt-get update
 RUN apt-get install -y plasticscm-client-core colordiff vim
 
 COPY vimrc /root/.vimrc
-COPY exec-cm.sh /exec-cm.sh
+COPY exec.sh /exec.sh
 
 WORKDIR /workspace
 
-ENTRYPOINT ["/usr/bin/sh", "/exec-cm.sh"]
+ENTRYPOINT ["/usr/bin/sh", "/exec.sh"]

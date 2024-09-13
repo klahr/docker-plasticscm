@@ -12,8 +12,8 @@ RUN wget https://www.plasticscm.com/plasticrepo/stable/ubuntu/Release.key -O - |
 RUN apt-get update
 RUN apt-get install -y plasticscm-client-gui
 
-COPY exec-plasticgui.sh /exec-plasticgui.sh
+COPY exec.sh /exec.sh
 
 WORKDIR /workspace
 
-ENTRYPOINT ["/usr/bin/sh", "/exec-plasticgui.sh"]
+ENTRYPOINT ["/usr/bin/sh", "/exec.sh"]
