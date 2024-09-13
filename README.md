@@ -9,7 +9,7 @@
 - [Maintainers](#maintainers)
 
 ## Description
-This project enables the use of the Plastic SCM cm tool via Docker, with the goal of supporting Linux distributions that are not officially supported.
+This project enables the use of the Plastic SCM cm tools (`cm` and `plasticgui`) via Docker, with the goal of supporting Linux distributions that are not officially supported.
 
 ## Install
 Clone this repository.
@@ -19,15 +19,30 @@ $ git clone https://git.sr.ht/~klahr/docker-plasticscm
 
 Build the Docker image.
 ```sh
-$ docker build -t plasticscm-cli .
+$ docker build -t plasticscm .
 ```
 
-Add `cm` as an `alias` by placing this in your `~/.bashrc` file to make it persistent.
+### `cm` tool
+
+To make the `cm` alias persistent, add it to your `~/.bashrc` file.
 ```sh
-alias cm="docker run -it --rm -e HOST_USER_ID=$(id -u) -e HOST_GROUP_ID=$(id -g) -v ~/.plastic4:/root/.plastic4 -v .:/workspace plasticscm-cli"
+alias cm="docker run -it --rm -e HOST_USER_ID=$(id -u) -e HOST_GROUP_ID=$(id -g) -v ~/.plastic4:/home/ubuntu/.plastic4 -v .:/workspace plastic-scm /usr/bin/sh /exec-cm.sh"
 ```
 
-You should now be able to run `cm` commands in the terminal.
+### `plasticgui` tool
+Since Docker cannot display GUI applications, you need to run an X server on the host.
+```bash
+xhost +local:docker
+```
+Create an alias for `plasticgui`.
+```sh
+alias plasticgui="docker run -it --rm -e DISPLAY=$DISPLAY -e HOST_USER_ID=$(id -u) -e HOST_GROUP_ID=$(id -g) -v /tmp/.X11-unix:/tmp/.X11-unix -v ~/.plastic4:/home/ubuntu/.plastic4 -v .:/workspace plastic-scm /usr/bin/sh /exec-gui.sh"
+```
+
+Source the `~/.bashrc` file and you should be able to run `cm` commands in the terminal as well as `plasticgui`.
+```sh
+source ~/.bashrc
+```
 
 ## Supporting Encrypted Repositories
 Replace <PASSWORD> and <ORGANIZATION> with proper values.
