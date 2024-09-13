@@ -4,6 +4,7 @@
 - [Description](#description)
 - [Install](#install)
 - [Supporting Encrypted Repositories](#supporting-encrypted-repositories)
+- [Diff Tool](#diff-tool)
 - [License](#license)
 - [Maintainers](#maintainers)
 
@@ -34,6 +35,19 @@ Replace <PASSWORD> and <ORGANIZATION> with proper values.
 cm crypt <PASSWORD> | sed 's/ENCRYPTED: //' | sudo tee ~/.plastic4/encryption.key
 echo "<ORGANIZATION>@cloud encryption.key" > ~/.plastic4/cryptedservers.conf
 ```
+
+## Diff Tool
+The container installs `colordiff`, and to enable it, you need to configure your `~/.plastic4/client.conf` file.
+
+Look for this in the `DiffTools` section...
+```xml
+<string>plasticgui xmerge -s="@sourcefile" -sn="@sourcesymbolic" -d="@destinationfile" -dn="@destinationsymbolic" -t="@filetype" -i="@comparationmethod" -e="@fileencoding"</string>
+```
+...and replace with...
+```xml
+<string>colordiff -u "@sourcefile" "@destinationfile"</string>
+```
+You can now use the `cm diff` command to view the changes.
 
 ## License
 This project is licensed under the terms of the [GNU General Public License v2.0](https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html).
