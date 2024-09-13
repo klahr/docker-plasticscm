@@ -37,16 +37,23 @@ echo "<ORGANIZATION>@cloud encryption.key" > ~/.plastic4/cryptedservers.conf
 ```
 
 ## Diff Tool
-The container installs `colordiff`, and to enable it, you need to configure your `~/.plastic4/client.conf` file.
+The container installs `colordiff`, and `vim`, and to enable a CLI diff tool, you need to configure your `~/.plastic4/client.conf` file.
 
 Look for this in the `DiffTools` section...
 ```xml
 <string>plasticgui xmerge -s="@sourcefile" -sn="@sourcesymbolic" -d="@destinationfile" -dn="@destinationsymbolic" -t="@filetype" -i="@comparationmethod" -e="@fileencoding"</string>
 ```
 ...and replace with...
+
+**colordiff**
 ```xml
 <string>colordiff -u "@sourcefile" "@destinationfile"</string>
 ```
+**vimdiff**
+```xml
+<string>vimdiff "@sourcefile" "@destinationfile"</string>
+```
+
 You can now use the `cm diff` command to view the changes.
 
 ## License
