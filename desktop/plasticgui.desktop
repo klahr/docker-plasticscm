@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Name=Plastic SCM
+Comment=Plastic SCM GUI client
+Exec=${REPO_PATH}/desktop/run.sh ${WORKSPACE}
+Icon=${REPO_PATH}/desktop/plastic-scm.230x256.png
+Terminal=true
+Type=Application
+Categories=Utility;Development;
