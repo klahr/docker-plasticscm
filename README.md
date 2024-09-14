@@ -44,6 +44,12 @@ Source the `~/.bashrc` file and you should be able to run `cm` commands in the t
 source ~/.bashrc
 ```
 
+### Install Desktop Icon
+Execute the `install-desktop.sh` script and enter the absolute path of your working directory when prompted.
+```sh
+./install-desktop.sh
+```
+
 ## Supporting Encrypted Repositories
 Replace <PASSWORD> and <ORGANIZATION> with proper values.
 ```sh
