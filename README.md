@@ -51,7 +51,7 @@ Execute the `install-desktop.sh` script and enter the absolute path of your work
 ```
 
 ## Supporting Encrypted Repositories
-Replace <PASSWORD> and <ORGANIZATION> with proper values.
+Replace `<PASSWORD>` and `<ORGANIZATION>` with proper values.
 ```sh
 cm crypt <PASSWORD> | sed 's/ENCRYPTED: //' | sudo tee ~/.plastic4/encryption.key
 echo "<ORGANIZATION>@cloud encryption.key" > ~/.plastic4/cryptedservers.conf
