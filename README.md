@@ -50,8 +50,8 @@ Execute the `install-desktop.sh` script and enter the absolute path of your work
 ./install-desktop.sh
 ```
 > I have found the best way of setting this up going though this list:
-> 1. Make sure there exists an empty ~/.plastic4 folder
-> 2. Run `cm configure` in terminal
+> 1. Make sure there exists an empty `~/.plastic4` folder
+> 2. Run `cm configure` in a terminal
 > 3. Start `Plastic SCM` from GUI
 
 ## Supporting Encrypted Repositories
