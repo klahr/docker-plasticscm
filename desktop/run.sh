@@ -1,5 +1,7 @@
 #!/usr/bin/bash
 
+xhost +local:docker
+
 WORKSPACE="$1"
 
 docker run -it --rm \
@@ -10,3 +12,5 @@ docker run -it --rm \
     -v ~/.plastic4:/home/ubuntu/.plastic4 \
     -v "$WORKSPACE":/workspace \
     plasticscm /usr/bin/sh /exec-gui.sh
+
+xhost -local:docker

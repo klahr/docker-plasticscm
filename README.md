@@ -23,20 +23,23 @@ $ docker build -t plasticscm .
 ```
 
 ### `cm` tool
-
 To make the `cm` alias persistent, add it to your `~/.bashrc` file.
 ```sh
 alias cm="docker run -it --rm -e HOST_USER_ID=$(id -u) -e HOST_GROUP_ID=$(id -g) -v ~/.plastic4:/home/ubuntu/.plastic4 -v .:/workspace plasticscm /usr/bin/sh /exec-cm.sh"
 ```
 
 ### `plasticgui` tool
-Since Docker cannot display GUI applications, you need to run an X server on the host.
-```bash
-xhost +local:docker
-```
-Create an alias for `plasticgui`.
+To make the `plasticgui` alias persistent, add it to your `~/.bashrc` file.
+
 ```sh
-alias plasticgui="docker run -it --rm -e DISPLAY=$DISPLAY -e HOST_USER_ID=$(id -u) -e HOST_GROUP_ID=$(id -g) -v /tmp/.X11-unix:/tmp/.X11-unix -v ~/.plastic4:/home/ubuntu/.plastic4 -v .:/workspace plasticscm /usr/bin/sh /exec-gui.sh"
+alias plasticgui="xhost +local:docker && docker run -it --rm -e DISPLAY=$DISPLAY -e HOST_USER_ID=$(id -u) -e HOST_GROUP_ID=$(id -g) -v /tmp/.X11-unix:/tmp/.X11-unix -v ~/.plastic4:/home/ubuntu/.plastic4 -v .:/workspace plasticscm /usr/bin/sh /exec-gui.sh ; xhost -local:docker"
+```
+
+You must have `xhost` installed.
+
+**Arch Linux**
+```sh
+sudo pacman -S xorg-xhost
 ```
 
 Source the `~/.bashrc` file and you should be able to run `cm` commands in the terminal as well as `plasticgui`.
@@ -44,7 +47,7 @@ Source the `~/.bashrc` file and you should be able to run `cm` commands in the t
 source ~/.bashrc
 ```
 
-### Install Desktop Icon (experimental)
+### Install Desktop Icon
 Execute the `install-desktop.sh` script and enter the absolute path of your working directory when prompted.
 ```sh
 ./install-desktop.sh
