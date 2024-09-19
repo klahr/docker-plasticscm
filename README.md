@@ -58,17 +58,23 @@ Execute the `install-desktop.sh` script and enter the absolute path of your work
 ```sh
 ./install-desktop.sh
 ```
-> I have found the best way of setting this up going though this list:
-> 1. Make sure there exists an empty `~/.plastic4` folder
-> 2. Run `cm configure` in a terminal
-> 3. Start `Plastic SCM` from GUI
+I have found the best way to set this up by following these steps:
+> 1. Ensure that an empty `~/.plastic4` folder exists.
+> 2. Run `cm configure in` a terminal (since there is no browser installed in the container).
+> 3. Launch `Plastic SCM` from the GUI.
 
 ## Supporting Encrypted Repositories
+**CLI**
+
 Replace `<PASSWORD>` and `<ORGANIZATION>` with proper values.
 ```sh
 cm crypt <PASSWORD> | sed 's/ENCRYPTED:/AES128/' | tee ~/.plastic4/encryption.key
 echo "<ORGANIZATION>@cloud encryption.key" > ~/.plastic4/cryptedservers.conf
 ```
+
+**GUI**
+
+Open the Plastic SCM GUI client and download a repository. You will be prompted to enter a password.
 
 ## Diff Tool
 The container installs `colordiff`, and `vim`, and to enable a CLI diff tool, you need to configure your `~/.plastic4/client.conf` file.
