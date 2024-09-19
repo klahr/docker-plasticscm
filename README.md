@@ -12,6 +12,11 @@
 This project enables the use of the Plastic SCM tools (`cm` and `plasticgui`) via Docker, with the goal of supporting Linux distributions that are not officially supported.
 
 ## Install
+
+### Dependencies
+- Docker
+- xhost (for GUI client only)
+
 Clone this repository.
 ```sh
 $ git clone https://git.sr.ht/~klahr/docker-plasticscm
@@ -19,6 +24,7 @@ $ git clone https://git.sr.ht/~klahr/docker-plasticscm
 
 Build the Docker image.
 ```sh
+$ cd docker-plasticscm
 $ docker build -t plasticscm .
 ```
 
