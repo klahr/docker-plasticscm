@@ -1,19 +1,24 @@
 # SPDX-License-Identifier: GPL-2.0-only
 
-FROM ubuntu:latest
+FROM ubuntu:24.04
 
-RUN export DEBIAN_FRONTEND=noninteractive
-RUN echo "tzdata tzdata/Areas select Europe" | debconf-set-selections
-RUN echo "tzdata tzdata/Zones/Europe select Stockholm" | debconf-set-selections
-RUN apt-get update
-RUN apt-get install -y libgtk-3-0 xdg-utils wget gnupg2 apt-transport-https gosu colordiff vim
-RUN echo "deb https://www.plasticscm.com/plasticrepo/stable/ubuntu/ ./" | tee /etc/apt/sources.list.d/plasticscm-stable.list
-RUN wget https://www.plasticscm.com/plasticrepo/stable/ubuntu/Release.key -O - | apt-key add -
-RUN apt-get update
-RUN apt-get install -y plasticscm-client-gui
+ENV DEBIAN_FRONTEND=noninteractive \
+    TZ=Europe/Stockholm
+
+RUN echo "tzdata tzdata/Areas select Europe" | debconf-set-selections && \
+    echo "tzdata tzdata/Zones/Europe select Stockholm" | debconf-set-selections && \
+    apt-get update && \
+    apt-get install -y libgtk-3-0 xdg-utils wget gnupg2 apt-transport-https gosu colordiff vim && \
+    wget -qO- https://www.plasticscm.com/plasticrepo/stable/ubuntu/Release.key | \
+        gpg --dearmor -o /etc/apt/trusted.gpg.d/plasticscm.gpg && \
+    echo "deb [signed-by=/etc/apt/trusted.gpg.d/plasticscm.gpg] https://www.plasticscm.com/plasticrepo/stable/ubuntu/ ./" > \
+        /etc/apt/sources.list.d/plasticscm-stable.list && \
+    apt-get update && \
+    apt-get install -y plasticscm-client-gui && \
+    rm -rf /var/lib/apt/lists/*
 
 COPY config/vimrc /home/ubuntu/.vimrc
 COPY exec-cm.sh /exec-cm.sh
 COPY exec-gui.sh /exec-gui.sh
 
-WORKDIR /workspace
+WORKDIR /home/ubuntu/wkspaces

@@ -1,5 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0-only
-#!/usr/bin/sh
+#!/bin/sh
+
+set -e
 
 CONTAINER_UID=$(id -u ubuntu)
 CONTAINER_GID=$(id -g ubuntu)

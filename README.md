@@ -31,14 +31,14 @@ $ docker build -t plasticscm .
 ### `cm` tool
 To make the `cm` alias persistent, add it to your `~/.bashrc` file.
 ```sh
-alias cm="docker run -it --rm -e HOST_USER_ID=$(id -u) -e HOST_GROUP_ID=$(id -g) -v ~/.plastic4:/home/ubuntu/.plastic4 -v .:/workspace plasticscm /usr/bin/sh /exec-cm.sh"
+alias cm="docker run -it --rm -e HOST_USER_ID=$(id -u) -e HOST_GROUP_ID=$(id -g) -v ~/.plastic4:/home/ubuntu/.plastic4 -v .:/home/ubuntu/wkspaces plasticscm /usr/bin/sh /exec-cm.sh"
 ```
 
 ### `plasticgui` tool
 To make the `plasticgui` alias persistent, add it to your `~/.bashrc` file.
 
 ```sh
-alias plasticgui="xhost +local:docker && docker run -it --rm -e DISPLAY=$DISPLAY -e HOST_USER_ID=$(id -u) -e HOST_GROUP_ID=$(id -g) -v /tmp/.X11-unix:/tmp/.X11-unix -v ~/.plastic4:/home/ubuntu/.plastic4 -v .:/workspace plasticscm /usr/bin/sh /exec-gui.sh ; xhost -local:docker"
+alias plasticgui="xhost +local:docker && docker run -it --rm -e DISPLAY=$DISPLAY -e HOST_USER_ID=$(id -u) -e HOST_GROUP_ID=$(id -g) -v /tmp/.X11-unix:/tmp/.X11-unix -v ~/.plastic4:/home/ubuntu/.plastic4 -v .:/home/ubuntu/wkspaces plasticscm /usr/bin/sh /exec-gui.sh ; xhost -local:docker"
 ```
 
 You must have `xhost` installed.
