@@ -4,6 +4,6 @@ Name=Plastic SCM
 Comment=Plastic SCM GUI client
 Exec=${REPO_PATH}/desktop/run.sh ${WORKSPACE}
 Icon=${REPO_PATH}/desktop/plastic-scm.230x256.png
-Terminal=true
+Terminal=false
 Type=Application
 Categories=Utility;Development;

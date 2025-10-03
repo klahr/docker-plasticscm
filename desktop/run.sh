@@ -6,7 +6,7 @@ WORKSPACE="$1"
 
 echo "$WORKSPACE"
 
-docker run -it --rm \
+docker run --rm \
     -e DISPLAY=$DISPLAY \
     -e HOST_USER_ID=$(id -u) \
     -e HOST_GROUP_ID=$(id -g) \
