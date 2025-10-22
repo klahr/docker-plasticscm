@@ -3,6 +3,7 @@
 ## Table of Contents
 - [Description](#description)
 - [Install](#install)
+- [Log In](#log-in)
 - [Supporting Encrypted Repositories](#supporting-encrypted-repositories)
 - [Diff Tool](#diff-tool)
 - [License](#license)
@@ -62,6 +63,12 @@ I have found the best way to set this up by following these steps:
 > 1. Ensure that an empty `~/.plastic4` folder exists.
 > 2. Run `cm configure in` a terminal (since there is no browser installed in the container).
 > 3. Launch `Plastic SCM` from the GUI.
+
+## Log In
+You can only log in via the `cm` CLI tool.
+```sh
+$ cm configure
+```
 
 ## Supporting Encrypted Repositories
 **CLI**
