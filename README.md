@@ -46,18 +46,18 @@ You must have `xhost` installed.
 
 **Arch Linux**
 ```sh
-sudo pacman -S xorg-xhost
+$ sudo pacman -S xorg-xhost
 ```
 
 Source the `~/.bashrc` file and you should be able to run `cm` commands in the terminal as well as `plasticgui`.
 ```sh
-source ~/.bashrc
+$ source ~/.bashrc
 ```
 
 ### Install Desktop Icon
 Execute the `install-desktop.sh` script and enter the absolute path of your working directory when prompted.
 ```sh
-./install-desktop.sh
+$ ./install-desktop.sh
 ```
 I have found the best way to set this up by following these steps:
 > 1. Ensure that an empty `~/.plastic4` folder exists.
@@ -75,7 +75,7 @@ $ cm configure
 
 Replace `<PASSWORD>` and `<ORGANIZATION>` with proper values.
 ```sh
-cm crypt <PASSWORD> | sed 's/ENCRYPTED:/AES128/' | tee ~/.plastic4/encryption.key
+$ cm crypt <PASSWORD> | sed 's/ENCRYPTED:/AES128/' | tee ~/.plastic4/encryption.key
 echo "<ORGANIZATION>@cloud encryption.key" > ~/.plastic4/cryptedservers.conf
 ```
 
