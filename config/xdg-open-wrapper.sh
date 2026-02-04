@@ -1,4 +1,5 @@
-#!/bin/bash
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
 # Wrapper for xdg-open to force all files to open in vim
 
 # If argument is a file, open it with vim in xterm

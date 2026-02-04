@@ -1,5 +1,5 @@
-# SPDX-License-Identifier: GPL-2.0-only
 #!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
 
 set -e
 

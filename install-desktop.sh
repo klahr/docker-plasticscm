@@ -1,26 +1,22 @@
-#!/bin/bash
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
 
 set -e
 
-error() {
-  echo "err: $1" >&2
-  exit 1
-}
-
-echo -n "Enter absolute workspace directory path: "
+printf "Enter absolute workspace directory path: "
 read WORKSPACE
 
 if [ ! -d "$WORKSPACE" ]; then
-	echo "err: $WORKSPACE is not a valid directory"
+	echo "err: $WORKSPACE is not a valid directory" >&2
 	exit 1
 fi
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 
 DESKTOP_FILE_SOURCE="$SCRIPT_DIR/desktop/plasticgui.desktop"
 DESKTOP_FILE_DEST="/usr/share/applications/plasticgui.desktop"
 
-REPO_PATH_ESCAPED=$(printf '%s\n' "$SCRIPT_DIR" | sed 's/[&/\]/\\&/g')
+REPO_PATH_ESCAPED=$(printf '%s\n' "$SCRIPT_DIR" | sed 's/[&/\\]/\\&/g')
 sed -e "s|\${REPO_PATH}|$REPO_PATH_ESCAPED|g" -e "s|\${WORKSPACE}|$WORKSPACE|g" "$DESKTOP_FILE_SOURCE" | sudo tee "$DESKTOP_FILE_DEST" > /dev/null
 
 sudo chmod 644 "$DESKTOP_FILE_DEST"
